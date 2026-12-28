@@ -17,37 +17,37 @@ Starter project of using Bun with EVMts. EVMts is an LSP and bundler used to imp
 
 ![Untitled_ Sep 9, 2023 9_27 AM (1)](https://github.com/evmts/bun-starterkit/assets/35039927/53685b10-2dc6-4115-9c37-b8340dc02536)
 
-## 🤝 Getting Started
+## 🤝 Getting started
 
-1. Install Node Modules
+From the repository root, install the dependencies with Bun and run the local
+example once.
 
-```
+```sh
 bun install
+bun run readContract.ts
 ```
 
-2. Run tests
+[readContract.ts](./readContract.ts) reads the ABI compiled from
+[ExampleNFT.sol](./ExampleNFT.sol). It lists read-only functions such as
+`totalSupply()` and `tokenURI(uint256)`. This inspects the contract interface
+locally. It needs no RPC endpoint, deployed address, wallet or private key.
 
-```
-bun test
-```
+Run `bun dev` to watch the example and rerun it after edits. Press Ctrl+C to
+stop. Use `bun test` for the [smoke test](./readContract.test.ts).
+It checks that the list includes view and pure functions and excludes writes such as `mint()`.
 
-3. Run [bun script](./readContract.ts) in watch mode
+## Separate transaction demo
 
-```
-bun dev
-```
+[index.ts](./index.ts) is a historical Goerli and Optimism Goerli example.
+It reads `BUN_PRIVATE_KEY` and attempts to submit ETH and contract deposits
+through an RPC provider. The starter and tests never run it. Leave it out of
+local setup and keep real keys out of this demo.
 
 ## EVMts bundler configuration
 
-EVMts works via a [bun plugin](https://bun.sh/docs/bundler/plugins). This includes:
-
-1. EVMts configuration which is in the [tsconfig.json](./tsconfig.json). Note in future EVMts will be configurable via a `evmts.config.ts` file.
-
-The minimal configuration simply needs to specify typescript uses the `@evmts/ts-plugin` but it also has other configuration options. This template globally configured the contract addresses for [ExampleContract.sol](./ExampleContract.sol)
-
-2. Bun plugin configuration in the [plugins.ts](./plugins.ts) file along with loading the plugin file in [bunfig.toml](./bunfig.toml)
-
-This enables bun to import solidity files
+[bunfig.toml](./bunfig.toml) preloads [plugins.ts](./plugins.ts) for Bun and
+its test runner. The plugin lets TypeScript import Solidity contracts directly.
+[tsconfig.json](./tsconfig.json) enables the EVMts TypeScript plugin for editors.
 
 ## EVMts LSP
 
